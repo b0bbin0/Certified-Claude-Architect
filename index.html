@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CCA-F Reference">
+<title>CCA-F Reference | Claude Certified Architect – Foundations</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --border-light: #21262d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --link: #58a6ff;
+
+    --d1: #58a6ff;
+    --d1-bg: #0d2045;
+    --d2: #3fb950;
+    --d2-bg: #0d2d19;
+    --d3: #d2a8ff;
+    --d3-bg: #1e1235;
+    --d4: #ffa657;
+    --d4-bg: #2d1b07;
+    --d5: #f47067;
+    --d5-bg: #2d100e;
+
+    --trap: #f85149;
+    --trap-bg: #2d0f0e;
+    --warn: #e3b341;
+    --warn-bg: #2d2208;
+    --rule: #3fb950;
+    --rule-bg: #0d2d19;
+
+    --nav-width: 240px;
+    --header-height: 56px;
+    --radius: 8px;
+    --radius-sm: 4px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── TOP HEADER ─────────────────────────────────── */
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--header-height);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 16px;
+    z-index: 100;
+  }
+  .site-header h1 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .site-header .badge {
+    background: var(--d1-bg);
+    color: var(--d1);
+    border: 1px solid var(--d1);
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .site-header .meta {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .progress-pill span { color: var(--d2); font-weight: 600; }
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { border-color: var(--muted); color: var(--text); }
+  #menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  /* ── LAYOUT ──────────────────────────────────────── */
+  .layout {
+    display: flex;
+    margin-top: var(--header-height);
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────────── */
+  .sidebar {
+    width: var(--nav-width);
+    min-width: var(--nav-width);
+    position: fixed;
+    top: var(--header-height);
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    z-index: 90;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .nav-section { margin-bottom: 8px; }
+  .nav-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 6px 16px 4px;
+  }
+  .nav-item {
+    display: block;
+    padding: 6px 16px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12.5px;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .nav-item:hover { color: var(--text); background: var(--surface2); }
+  .nav-item.active { color: var(--text); border-left-color: var(--link); background: var(--surface2); }
+  .nav-item .pct {
+    float: right;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .nav-d1 .nav-item.active { border-left-color: var(--d1); }
+  .nav-d2 .nav-item.active { border-left-color: var(--d2); }
+  .nav-d3 .nav-item.active { border-left-color: var(--d3); }
+  .nav-d4 .nav-item.active { border-left-color: var(--d4); }
+  .nav-d5 .nav-item.active { border-left-color: var(--d5); }
+
+  /* ── MAIN CONTENT ────────────────────────────────── */
+  .main {
+    margin-left: var(--nav-width);
+    flex: 1;
+    padding: 28px 32px 60px;
+    max-width: 960px;
+  }
+
+  /* ── GOLDEN RULE ─────────────────────────────────── */
+  .golden-rule {
+    background: var(--rule-bg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .golden-rule .icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .golden-rule .label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rule);
+    margin-bottom: 4px;
+  }
+  .golden-rule p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  /* ── DOMAIN SECTION ──────────────────────────────── */
+  .domain {
+    margin-bottom: 48px;
+    scroll-margin-top: calc(var(--header-height) + 16px);
+  }
+  .domain-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .domain-num {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .domain-title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .domain-pct {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .d1 .domain-num { color: var(--d1); border-color: var(--d1); background: var(--d1-bg); }
+  .d1 .domain-title { color: var(--d1); }
+  .d2 .domain-num { color: var(--d2); border-color: var(--d2); background: var(--d2-bg); }
+  .d2 .domain-title { color: var(--d2); }
+  .d3 .domain-num { color: var(--d3); border-color: var(--d3); background: var(--d3-bg); }
+  .d3 .domain-title { color: var(--d3); }
+  .d4 .domain-num { color: var(--d4); border-color: var(--d4); background: var(--d4-bg); }
+  .d4 .domain-title { color: var(--d4); }
+  .d5 .domain-num { color: var(--d5); border-color: var(--d5); background: var(--d5-bg); }
+  .d5 .domain-title { color: var(--d5); }
+
+  /* ── SUB-SECTIONS ────────────────────────────────── */
+  .subsection {
+    margin-bottom: 24px;
+    scroll-margin-top: calc(var(--header-height) + 16px);
+  }
+  .subsection h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  /* ── CARDS ───────────────────────────────────────── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .card-body {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .card-body strong { color: var(--text); }
+
+  /* Highlight variants */
+  .card.highlight-d1 { border-left: 3px solid var(--d1); }
+  .card.highlight-d2 { border-left: 3px solid var(--d2); }
+  .card.highlight-d3 { border-left: 3px solid var(--d3); }
+  .card.highlight-d4 { border-left: 3px solid var(--d4); }
+  .card.highlight-d5 { border-left: 3px solid var(--d5); }
+
+  /* ── TABLE ───────────────────────────────────────── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+  }
+  .ref-table thead tr {
+    background: var(--surface2);
+  }
+  .ref-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .ref-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table tr:hover td { background: var(--surface2); }
+  .ref-table td:first-child {
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    width: 200px;
+  }
+  .ref-table td:last-child { color: var(--muted); }
+  .ref-table td strong { color: var(--text); }
+  .ref-table .mono {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 11px;
+    background: var(--surface2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--d3);
+  }
+  .ref-table .tag-yes { color: var(--d2); font-weight: 700; }
+  .ref-table .tag-no { color: var(--trap); font-weight: 700; }
+
+  /* ── VERSUS CARDS ────────────────────────────────── */
+  .versus {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .versus .card { margin: 0; }
+  .vs-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  /* ── CALLOUT BOXES ───────────────────────────────── */
+  .callout {
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+    border: 1px solid;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .callout-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+  .callout-body { flex: 1; }
+  .callout-body strong { display: block; margin-bottom: 3px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .callout.trap { background: var(--trap-bg); border-color: var(--trap); color: var(--text); }
+  .callout.trap .callout-icon, .callout.trap .callout-body strong { color: var(--trap); }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn); color: var(--text); }
+  .callout.warn .callout-icon, .callout.warn .callout-body strong { color: var(--warn); }
+  .callout.rule { background: var(--rule-bg); border-color: var(--rule); color: var(--text); }
+  .callout.rule .callout-icon, .callout.rule .callout-body strong { color: var(--rule); }
+  .callout.info { background: var(--d1-bg); border-color: var(--d1); color: var(--text); }
+  .callout.info .callout-icon, .callout.info .callout-body strong { color: var(--d1); }
+
+  /* ── STACK / NUMBERED LIST ───────────────────────── */
+  .stack {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .stack-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+  }
+  .stack-item:last-child { border-bottom: none; }
+  .stack-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--d3-bg);
+    color: var(--d3);
+    border: 1px solid var(--d3);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .stack-text { color: var(--text); line-height: 1.5; }
+  .stack-text em { color: var(--muted); font-style: normal; font-size: 12px; }
+
+  /* ── CHECKLIST ───────────────────────────────────── */
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .checklist-item:hover { background: var(--surface2); }
+  .checklist-item input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: var(--d2);
+    cursor: pointer;
+  }
+  .checklist-item label {
+    font-size: 12.5px;
+    color: var(--text);
+    cursor: pointer;
+    line-height: 1.5;
+    flex: 1;
+  }
+  .checklist-item.checked label {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  /* ── TRAP TABLE ──────────────────────────────────── */
+  .trap-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+  }
+  .trap-table thead tr { background: var(--trap-bg); }
+  .trap-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--trap);
+  }
+  .trap-table th:first-child { color: var(--trap); }
+  .trap-table th:last-child { color: var(--d2); }
+  .trap-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .trap-table tr:last-child td { border-bottom: none; }
+  .trap-table tr:hover td { background: var(--surface2); }
+  .trap-table td:first-child { color: var(--trap); font-weight: 500; }
+  .trap-table td:last-child { color: var(--d2); }
+
+  /* ── QUICK REF ───────────────────────────────────── */
+  .qref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .qref-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .qref-card .qref-key {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--warn);
+    margin-bottom: 8px;
+  }
+  .qref-card .qref-vals {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .qref-card .qref-vals strong { color: var(--text); }
+  .qref-card .qref-vals code {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 11px;
+    background: var(--surface2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--d3);
+  }
+
+  /* ── SCORE BANNER ────────────────────────────────── */
+  .score-banner {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .score-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    text-align: center;
+  }
+  .score-cell .score-pct {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .score-cell .score-label {
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .d1 .score-pct { color: var(--d1); }
+  .d2 .score-pct { color: var(--d2); }
+  .d3 .score-pct { color: var(--d3); }
+  .d4 .score-pct { color: var(--d4); }
+  .d5 .score-pct { color: var(--d5); }
+
+  /* ── FOOTER ──────────────────────────────────────── */
+  .site-footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  .site-footer strong { color: var(--d2); }
+
+  /* ── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 768px) {
+    #menu-toggle { display: block; }
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.2s;
+      z-index: 95;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; padding: 16px 16px 60px; }
+    .score-banner { grid-template-columns: repeat(3, 1fr); }
+    .versus { grid-template-columns: 1fr; }
+    .site-header .meta { display: none; }
+    .trap-table { font-size: 11.5px; }
+    .trap-table td, .trap-table th { padding: 7px 8px; }
+  }
+
+  /* ── PRINT ───────────────────────────────────────── */
+  @media print {
+    .site-header, .sidebar, #menu-toggle { display: none; }
+    .main { margin-left: 0; padding: 0; }
+    .domain { page-break-inside: avoid; }
+    body { background: white; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────── -->
+<header class="site-header">
+  <h1>CCA-F Reference</h1>
+  <span class="badge">Foundations</span>
+  <span class="meta">60 questions · 120 min · Pass: 720/1000</span>
+  <div class="header-right">
+    <div class="progress-pill">Reviewed: <span id="prog-count">0</span> / <span id="prog-total">0</span></div>
+    <button class="reset-btn" onclick="resetChecks()">Reset</button>
+    <button id="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<!-- ── LAYOUT ───────────────────────────────────────── -->
+<div class="layout">
+
+<!-- ── SIDEBAR ──────────────────────────────────────── -->
+<nav class="sidebar" id="sidebar">
+  <div class="nav-section">
+    <div class="nav-label">Overview</div>
+    <a class="nav-item" href="#overview">Exam breakdown</a>
+    <a class="nav-item" href="#golden">The one rule</a>
+  </div>
+  <div class="nav-section nav-d1">
+    <div class="nav-label">Domain 1</div>
+    <a class="nav-item" href="#d1">Agentic Architecture <span class="pct">27%</span></a>
+    <a class="nav-item" href="#d1-workflow">Workflow vs Agent</a>
+    <a class="nav-item" href="#d1-patterns">Workflow patterns</a>
+    <a class="nav-item" href="#d1-multiagent">Multi-agent systems</a>
+    <a class="nav-item" href="#d1-escalation">Escalation triggers</a>
+    <a class="nav-item" href="#d1-context">Context management</a>
+  </div>
+  <div class="nav-section nav-d2">
+    <div class="nav-label">Domain 2</div>
+    <a class="nav-item" href="#d2">Claude Code Config <span class="pct">20%</span></a>
+    <a class="nav-item" href="#d2-claudemd">CLAUDE.md hierarchy</a>
+    <a class="nav-item" href="#d2-skills">Skills vs commands</a>
+    <a class="nav-item" href="#d2-cicd">CI/CD flags</a>
+    <a class="nav-item" href="#d2-tools">Built-in tools</a>
+    <a class="nav-item" href="#d2-hooks">Hooks</a>
+  </div>
+  <div class="nav-section nav-d3">
+    <div class="nav-label">Domain 3</div>
+    <a class="nav-item" href="#d3">Prompt Engineering <span class="pct">20%</span></a>
+    <a class="nav-item" href="#d3-clarity">Four clarity rules</a>
+    <a class="nav-item" href="#d3-fixes">Symptom → fix</a>
+    <a class="nav-item" href="#d3-stack">Reliability stack</a>
+    <a class="nav-item" href="#d3-fewshot">Few-shot</a>
+  </div>
+  <div class="nav-section nav-d4">
+    <div class="nav-label">Domain 4</div>
+    <a class="nav-item" href="#d4">Tool Design & MCP <span class="pct">18%</span></a>
+    <a class="nav-item" href="#d4-tooluse">Tool use fundamentals</a>
+    <a class="nav-item" href="#d4-mcp">MCP primitives</a>
+    <a class="nav-item" href="#d4-errors">MCP error handling</a>
+    <a class="nav-item" href="#d4-scope">MCP scope</a>
+  </div>
+  <div class="nav-section nav-d5">
+    <div class="nav-label">Domain 5</div>
+    <a class="nav-item" href="#d5">Context & Reliability <span class="pct">15%</span></a>
+    <a class="nav-item" href="#d5-stateless">Stateless API</a>
+    <a class="nav-item" href="#d5-batch">Message Batches API</a>
+    <a class="nav-item" href="#d5-temp">Temperature</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Exam prep</div>
+    <a class="nav-item" href="#traps">Exam traps</a>
+    <a class="nav-item" href="#quickref">Know these cold</a>
+  </div>
+</nav>
+
+<!-- ── MAIN ─────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- GOLDEN RULE -->
+  <div class="golden-rule" id="golden">
+    <div class="icon">⚡</div>
+    <div>
+      <div class="label">The one rule that governs everything</div>
+      <p>If it <strong>MUST always happen without exception</strong> → <strong>code enforcement</strong> (programmatic). If it's a strong preference → prompt instruction (probabilistic). Prompts have a non-zero failure rate. <strong>Code does not.</strong></p>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="domain" style="margin-bottom: 28px;">
+    <div class="score-banner">
+      <div class="score-cell d1"><div class="score-pct">27%</div><div class="score-label">Agentic Architecture</div></div>
+      <div class="score-cell d2"><div class="score-pct">20%</div><div class="score-label">Claude Code Config</div></div>
+      <div class="score-cell d3"><div class="score-pct">20%</div><div class="score-label">Prompt Engineering</div></div>
+      <div class="score-cell d4"><div class="score-pct">18%</div><div class="score-label">Tool Design & MCP</div></div>
+      <div class="score-cell d5"><div class="score-pct">15%</div><div class="score-label">Context & Reliability</div></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       DOMAIN 1: AGENTIC ARCHITECTURE
+  ═══════════════════════════════════════════════════════ -->
+  <section id="d1" class="domain d1">
+    <div class="domain-header">
+      <span class="domain-num">Domain 1</span>
+      <span class="domain-title">Agentic Architecture &amp; Orchestration</span>
+      <span class="domain-pct">27% of exam</span>
+    </div>
+
+    <div id="d1-workflow" class="subsection">
+      <h3>Workflow vs Agent</h3>
+      <div class="versus">
+        <div class="card highlight-d1">
+          <div class="card-title" style="color:var(--d1)">WORKFLOW</div>
+          <div class="card-body">Path is <strong>PREDEFINED</strong>. You define the steps. Claude executes them.<br><br>Use for compliance-critical, auditable, repeatable processes where every step is known in advance.</div>
+        </div>
+        <div class="card highlight-d5">
+          <div class="card-title" style="color:var(--d5)">AGENT</div>
+          <div class="card-body">Path decided <strong>AT RUNTIME</strong>. Claude determines steps based on what it finds.<br><br>Use when the task requires judgment and you can't enumerate all paths ahead of time.</div>
+        </div>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠</span>
+        <div class="callout-body"><strong>Exam trap</strong>An agent is not always better than a workflow. For compliance-critical, known-step processes, a workflow is often the correct choice because it's more auditable.</div>
+      </div>
+    </div>
+
+    <div id="d1-patterns" class="subsection">
+      <h3>Workflow Patterns</h3>
+      <table class="ref-table">
+        <thead><tr><th>Pattern</th><th>Use when</th></tr></thead>
+        <tbody>
+          <tr><td>Chaining</td><td>Each step's output feeds the next input. Sequential. Use when steps have dependencies.</td></tr>
+          <tr><td>Parallelization</td><td>Independent tasks run simultaneously. Coordinator splits work, collects results. Use when tasks don't depend on each other.</td></tr>
+          <tr><td>Routing</td><td>Input is classified first, then sent down the correct path. Signal: different types need different handling.</td></tr>
+          <tr><td>Hybrid</td><td>Most real systems combine patterns. Identify which parts are fixed (workflow) and which require judgment (agentic).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="d1-multiagent" class="subsection">
+      <h3>Multi-Agent Systems</h3>
+      <table class="ref-table">
+        <thead><tr><th>Concept</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td>Coordinator</td><td>Receives the goal, breaks it down, delegates to subagents. Hub-and-spoke model.</td></tr>
+          <tr><td>Subagents</td><td>Each handles one task in its own fresh context window. <strong>Do NOT inherit coordinator history.</strong></td></tr>
+          <tr><td>Context handoff</td><td>Coordinator must explicitly pass relevant facts to each subagent's prompt. Never assume inheritance.</td></tr>
+          <tr><td>Task tool</td><td><span class="mono">Task</span> MUST be in coordinator's <span class="mono">allowedTools</span> or it cannot spawn subagents — regardless of any instructions.</td></tr>
+          <tr><td>Self-review</td><td>Same session reviewing its own output = biased (retains generation context). Use an independent fresh instance for unbiased review.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="d1-escalation" class="subsection">
+      <h3>Escalation Triggers — all require programmatic gates</h3>
+      <div class="callout rule">
+        <span class="callout-icon">🔒</span>
+        <div class="callout-body"><strong>Core principle</strong>Claude asking a question in text is <em>probabilistic</em>. A programmatic gate in code is <em>deterministic</em>. Irreversible or high-stakes actions always require the latter.</div>
+      </div>
+      <table class="ref-table">
+        <thead><tr><th>Trigger</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Irreversible action</td><td>Delete, send, revoke, pay. Gate MUST exist in code. Claude asking in text is not sufficient.</td></tr>
+          <tr><td>Threshold breach</td><td>Dollar amount, record count, or permission level exceeds defined limit. Hard limit in code.</td></tr>
+          <tr><td>Policy gap</td><td>Situation not covered by any defined rule. Stop, surface, escalate. <strong>Never guess.</strong></td></tr>
+          <tr><td>Low confidence</td><td>Agent uncertainty below your threshold. Confidence-routed escalation is a real design pattern.</td></tr>
+          <tr><td>Customer asks for human</td><td>Escalate <strong>IMMEDIATELY</strong>. Do not attempt to resolve first. Explicit request overrides everything.</td></tr>
+          <tr><td>Multiple matches</td><td>Tool returns two customers with the same name. Ask for additional identifier. <strong>Never guess.</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="d1-context" class="subsection">
+      <h3>Context Management</h3>
+      <table class="ref-table">
+        <thead><tr><th>Strategy</th><th>When to use</th></tr></thead>
+        <tbody>
+          <tr><td>Summarization</td><td>Context getting long? Compress older history into a structured summary. Continue from there.</td></tr>
+          <tr><td>Scratchpad file</td><td>Large intermediate data? Write to file, load only what's needed. Keeps context lean.</td></tr>
+          <tr><td>Subagent delegation</td><td>Task too big for one context window? Coordinator delegates chunks to fresh subagents.</td></tr>
+          <tr><td>Case facts block</td><td>Transactional facts (amounts, order IDs, dates)? Inject as structured JSON in <strong>EVERY</strong> prompt. Never rely on summarization — it loses numbers.</td></tr>
+          <tr><td>Lost in the middle</td><td>Claude underweights content buried in the middle of long inputs. Place key findings at the <strong>START</strong>. Use explicit section headers.</td></tr>
+          <tr><td>Trim tool results</td><td>Tool returned 40 fields but you need 5? Filter BEFORE appending to messages array.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout trap">
+        <span class="callout-icon">✗</span>
+        <div class="callout-body"><strong>Never do this</strong>"Increase max_tokens" — that controls response length, not context window size. It is never the answer to context problems.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       DOMAIN 2: CLAUDE CODE CONFIG
+  ═══════════════════════════════════════════════════════ -->
+  <section id="d2" class="domain d2">
+    <div class="domain-header">
+      <span class="domain-num">Domain 2</span>
+      <span class="domain-title">Claude Code Configuration &amp; Workflows</span>
+      <span class="domain-pct">20% of exam</span>
+    </div>
+
+    <div id="d2-claudemd" class="subsection">
+      <h3>CLAUDE.md Hierarchy — most specific wins</h3>
+      <table class="ref-table">
+        <thead><tr><th>File location</th><th>Scope &amp; behavior</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mono">~/.claude/CLAUDE.md</span></td><td><strong>USER-LEVEL.</strong> Personal to your machine. <span class="tag-no">NEVER committed to git.</span> Teammates never see it. Personal preferences only.</td></tr>
+          <tr><td><span class="mono">project/CLAUDE.md</span></td><td><strong>PROJECT-LEVEL.</strong> Committed to repo. Shared with whole team. Standards, architecture, project rules.</td></tr>
+          <tr><td><span class="mono">src/auth/CLAUDE.md</span></td><td><strong>DIRECTORY-LEVEL.</strong> Applies only to that directory. Overrides project-level on conflicts. Most specific wins.</td></tr>
+          <tr><td><span class="mono">@import syntax</span></td><td>Import shared standards into any CLAUDE.md. Still loads on every session.</td></tr>
+          <tr><td><span class="mono">.claude/rules/ + YAML</span></td><td>Path-scoped rules with glob patterns. Only loads when editing matching files. Best for file-type conventions.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout trap">
+        <span class="callout-icon">✗</span>
+        <div class="callout-body"><strong>Exam trap</strong>New team member not getting project standards? Cause: standards are in <code>~/.claude/CLAUDE.md</code> (user-level) not in the committed project repo. User-level config is NEVER shared via git.</div>
+      </div>
+    </div>
+
+    <div id="d2-skills" class="subsection">
+      <h3>Skills vs Slash Commands</h3>
+      <div class="versus">
+        <div class="card highlight-d2">
+          <div class="card-title" style="color:var(--d2)">SLASH COMMANDS</div>
+          <div class="card-body"><strong>Location:</strong> <code>.claude/commands/</code><br><strong>Format:</strong> Simple prompt templates. No frontmatter.<br><strong>Output:</strong> Goes into main conversation context.<br><br>Use for: quick standardized team prompts like <code>/review</code>, <code>/deploy</code>, <code>/test</code></div>
+        </div>
+        <div class="card highlight-d3">
+          <div class="card-title" style="color:var(--d3)">SKILLS</div>
+          <div class="card-body"><strong>Location:</strong> <code>.claude/skills/</code><br><strong>Format:</strong> Support frontmatter: <code>context</code>, <code>allowed-tools</code>, <code>argument-hint</code><br><strong>Output:</strong> Can run in isolated subagent.<br><br>Use for: verbose analysis that would flood main context</div>
+        </div>
+      </div>
+      <table class="ref-table">
+        <thead><tr><th>Frontmatter key</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mono">context: fork</span></td><td>Runs skill in isolated subagent. Verbose output never enters main conversation. Only summary returns.</td></tr>
+          <tr><td><span class="mono">allowed-tools</span></td><td>Restricts which tools the skill can use. Least privilege for skill execution.</td></tr>
+          <tr><td><span class="mono">argument-hint</span></td><td>Prompts developer for a parameter when the skill is called without one.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout trap">
+        <span class="callout-icon">✗</span>
+        <div class="callout-body"><strong>Exam trap</strong><code>context: fork</code> does NOT restrict which tools a skill uses — it isolates the skill in a subagent. <code>allowed-tools</code> restricts the tools. These are two different things.</div>
+      </div>
+    </div>
+
+    <div id="d2-cicd" class="subsection">
+      <h3>CI/CD Flags &amp; Commands</h3>
+      <table class="ref-table">
+        <thead><tr><th>Flag / Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mono">-p / --print</span></td><td>Non-interactive mode. Claude runs, outputs, exits. <strong>REQUIRED for CI</strong> — without it Claude waits for input and hangs.</td></tr>
+          <tr><td><span class="mono">--output-format json</span></td><td>Returns structured JSON. Machine-parseable. Use with <code>--json-schema</code> to enforce output structure.</td></tr>
+          <tr><td><span class="mono">--resume &lt;name&gt;</span></td><td>Resumes a named session including prior tool results and conversation history.</td></tr>
+          <tr><td><span class="mono">/compact</span></td><td>Manually compresses context when full. Same as summarization but triggered in-session.</td></tr>
+          <tr><td><span class="mono">/memory</span></td><td>Shows which CLAUDE.md files are currently loaded. Use to debug why a rule isn't being applied.</td></tr>
+          <tr><td><span class="mono">fork_session()</span></td><td>Creates a copy of current session state to explore two approaches from same baseline without contamination.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="d2-tools" class="subsection">
+      <h3>Built-in Tools — Grep vs Glob</h3>
+      <div class="versus">
+        <div class="card highlight-d2">
+          <div class="card-title" style="color:var(--d2)">GREP</div>
+          <div class="card-body">Searches <strong>inside files</strong> for patterns.<br><br>Example: "Find all files that call <code>authenticate()</code>" → Grep</div>
+        </div>
+        <div class="card highlight-d1">
+          <div class="card-title" style="color:var(--d1)">GLOB</div>
+          <div class="card-body">Matches <strong>file paths</strong> by pattern.<br><br>Example: "Find all test files" → Glob with <code>**/*.test.tsx</code></div>
+        </div>
+      </div>
+      <div class="callout trap">
+        <span class="callout-icon">✗</span>
+        <div class="callout-body"><strong>Exam trap</strong>Use Grep to find all TypeScript test files? Wrong. Grep searches <em>file contents</em>. File types by path pattern → Glob.</div>
+      </div>
+      <div class="versus" style="margin-top:10px;">
+        <div class="card highlight-d2">
+          <div class="card-title" style="color:var(--d2)">PLAN MODE</div>
+          <div class="card-body">Use for large multi-file changes, architectural decisions, when you want to review the plan before execution.</div>
+        </div>
+        <div class="card highlight-d4">
+          <div class="card-title" style="color:var(--d4)">DIRECT EXECUTION</div>
+          <div class="card-body">Use for clear single-file changes, bug fixes with a stack trace, well-scoped tasks with obvious intent.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="d2-hooks" class="subsection">
+      <h3>Hooks — the programmatic enforcement layer</h3>
+      <table class="ref-table">
+        <thead><tr><th>Hook</th><th>When it fires &amp; what to use it for</th></tr></thead>
+        <tbody>
+          <tr><td>PreToolUse</td><td>Fires <strong>BEFORE</strong> a tool is called. Inspect, validate, block, or modify inputs. Where hard compliance rules live.</td></tr>
+          <tr><td>PostToolUse</td><td>Fires <strong>AFTER</strong> a tool completes. Log the result, validate output, write to audit trail.</td></tr>
+          <tr><td>Stop</td><td>Fires when Claude wants to end the session. Run tests, cleanup, enforce "always summarize changes".</td></tr>
+          <tr><td>Notification</td><td>Fires when Claude wants to notify the user. Route to Slack, log, or suppress in automated pipelines.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout rule">
+        <span class="callout-icon">⚡</span>
+        <div class="callout-body"><strong>The separation of concerns</strong>CLAUDE.md = behavioral guidance (probabilistic). Hooks = enforcement (deterministic). Hard compliance rules belong in hooks, not CLAUDE.md.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       DOMAIN 3: PROMPT ENGINEERING
+  ═══════════════════════════════════════════════════════ -->
+  <section id="d3" class="domain d3">
+    <div class="domain-header">
+      <span class="domain-num">Domain 3</span>
+      <span class="domain-title">Prompt Engineering &amp; Structured Output</span>
+      <span class="domain-pct">20% of exam</span>
+    </div>
+
+    <div id="d3-clarity" class="subsection">
+      <h3>The Four Clarity Rules</h3>
+      <div class="cards">
+        <div class="card highlight-d3">
+          <div class="card-title">Format</div>
+          <div class="card-body">Bullet points, numbered list, paragraph, JSON, table. <strong>Always specify explicitly.</strong></div>
+        </div>
+        <div class="card highlight-d3">
+          <div class="card-title">Length</div>
+          <div class="card-body">One sentence, 3 bullets, 200 words. Unconstrained length = unpredictable length.</div>
+        </div>
+        <div class="card highlight-d3">
+          <div class="card-title">Audience</div>
+          <div class="card-body">Technical engineer, non-technical exec, regulator, new hire. Adjusts vocabulary and depth.</div>
+        </div>
+        <div class="card highlight-d3">
+          <div class="card-title">Task boundaries</div>
+          <div class="card-body">What IS and ISN'T in scope. "Only analyze risks — do not suggest remediation."</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="d3-fixes" class="subsection">
+      <h3>Symptom → Fix Map</h3>
+      <table class="ref-table">
+        <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Output format keeps changing</td><td>Specify exact format + add few-shot examples</td></tr>
+          <tr><td>Claude confuses context with instructions</td><td>XML tags — wrap each section in <code>&lt;policy&gt;</code>, <code>&lt;data&gt;</code>, <code>&lt;task&gt;</code></td></tr>
+          <tr><td>One classification class is inconsistent</td><td>Add 2–3 few-shot examples specifically for that class</td></tr>
+          <tr><td>Response too long / too short</td><td>Add explicit length constraint</td></tr>
+          <tr><td>Wrong tone or vocabulary level</td><td>Specify audience explicitly</td></tr>
+          <tr><td>JSON wrapped in markdown fences</td><td>Switch to tool-based schema — bypasses text generation entirely</td></tr>
+          <tr><td>Still inconsistent after prompting</td><td>Low temperature + JSON schema + programmatic validation</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="d3-stack" class="subsection">
+      <h3>The Reliability Stack — layers of enforcement</h3>
+      <div class="stack">
+        <div class="stack-item"><div class="stack-num">1</div><div class="stack-text"><strong>Clear prompt</strong> — format, length, audience, scope boundaries <em>(foundation)</em></div></div>
+        <div class="stack-item"><div class="stack-num">2</div><div class="stack-text"><strong>XML tags</strong> — separate context, instructions, data, examples <em>(prevents confusion)</em></div></div>
+        <div class="stack-item"><div class="stack-num">3</div><div class="stack-text"><strong>Few-shot examples (3–5)</strong> — demonstrate correct output pattern <em>(shows don't tell)</em></div></div>
+        <div class="stack-item"><div class="stack-num">4</div><div class="stack-text"><strong>Low temperature (0–0.2)</strong> — minimize variation for machine-readable output <em>(consistency)</em></div></div>
+        <div class="stack-item"><div class="stack-num">5</div><div class="stack-text"><strong>JSON schema via tool definition</strong> — enforces structure at API level <em>(programmatic guarantee)</em></div></div>
+      </div>
+    </div>
+
+    <div id="d3-fewshot" class="subsection">
+      <h3>Few-Shot Examples</h3>
+      <table class="ref-table">
+        <thead><tr><th>Count</th><th>When to use it</th></tr></thead>
+        <tbody>
+          <tr><td>Zero-shot</td><td>No examples. Fine for simple tasks. Inconsistent for complex ones.</td></tr>
+          <tr><td>One-shot</td><td>One example. Better than nothing but Claude may over-fit to it.</td></tr>
+          <tr><td>Few-shot (3–5)</td><td><strong>The sweet spot.</strong> Enough variety to understand the pattern, not just one case.</td></tr>
+          <tr><td>Too many (6+)</td><td>Diminishing returns. Burns context window. Fix the instructions first if you need more than 6.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        <span class="callout-icon">⚠</span>
+        <div class="callout-body"><strong>Temperature ≠ quality</strong>Higher temperature does NOT give more thorough responses. Temperature controls variation. Low temp = consistent output, not worse output.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       DOMAIN 4: TOOL DESIGN & MCP
+  ═══════════════════════════════════════════════════════ -->
+  <section id="d4" class="domain d4">
+    <div class="domain-header">
+      <span class="domain-num">Domain 4</span>
+      <span class="domain-title">Tool Design &amp; MCP Integration</span>
+      <span class="domain-pct">18% of exam</span>
+    </div>
+
+    <div id="d4-tooluse" class="subsection">
+      <h3>Tool Use Fundamentals</h3>
+      <table class="ref-table">
+        <thead><tr><th>Concept</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td>Who executes tools</td><td>Claude <strong>never runs tools</strong>. Claude tells YOUR CODE what to run and with what arguments. Your code executes and returns the result.</td></tr>
+          <tr><td><span class="mono">stop_reason: 'end_turn'</span></td><td>Claude is done. Full response returned.</td></tr>
+          <tr><td><span class="mono">stop_reason: 'tool_use'</span></td><td>Claude wants to call a function. Extract tool name + inputs. Run it. Send result back as <code>tool_result</code> message.</td></tr>
+          <tr><td><span class="mono">tool_choice: 'auto'</span></td><td>DEFAULT. Claude decides whether to call a tool or respond in text. May skip tools entirely.</td></tr>
+          <tr><td><span class="mono">tool_choice: 'any'</span></td><td>Claude MUST call one of the available tools. Cannot respond in prose. Guarantees structured output.</td></tr>
+          <tr><td><span class="mono">tool_choice: forced</span></td><td><code>{ type: 'tool', name: 'X' }</code> — forces Claude to call that specific tool first. Use to enforce ordering.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout trap">
+        <span class="callout-icon">✗</span>
+        <div class="callout-body"><strong>Exam trap</strong>Using <code>tool_choice: 'auto'</code> for guaranteed structured output? Wrong. Auto allows prose responses. Use <code>'any'</code> to guarantee a tool is called.</div>
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body"><strong>Tool descriptions drive routing</strong>Not the function name, not the system prompt. When Claude calls the wrong tool: rewrite the descriptions. Add "use this when…" and "do NOT use this for…" language.</div>
+      </div>
+    </div>
+
+    <div id="d4-mcp" class="subsection">
+      <h3>MCP Primitives</h3>
+      <div class="cards">
+        <div class="card highlight-d4">
+          <div class="card-title">Tools</div>
+          <div class="card-body"><strong>ACTIONS</strong> Claude can take. Create, update, delete, call. <strong>Changes state.</strong></div>
+        </div>
+        <div class="card highlight-d2">
+          <div class="card-title">Resources</div>
+          <div class="card-body"><strong>READ-ONLY</strong> data Claude can access. Files, records, lists. Does <strong>NOT</strong> change state.</div>
+        </div>
+        <div class="card highlight-d3">
+          <div class="card-title">Prompts</div>
+          <div class="card-body"><strong>REUSABLE</strong> instruction templates stored server-side. Consistent behavior across all consumers.</div>
+        </div>
+      </div>
+      <div class="callout trap">
+        <span class="callout-icon">✗</span>
+        <div class="callout-body"><strong>Exam trap</strong>A scenario describes read-only data access but an option implements it as a tool. Resources are for read-only. If it changes state → tool. If it only reads → resource.</div>
+      </div>
+    </div>
+
+    <div id="d4-scope" class="subsection">
+      <h3>MCP Scope &amp; Security</h3>
+      <table class="ref-table">
+        <thead><tr><th>Scope</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td>Local scope</td><td>Runs on your machine. Only you can access it. Personal tools, local databases.</td></tr>
+          <tr><td>User scope</td><td>Authenticates as you. Actions tied to your identity. Each user acts as themselves.</td></tr>
+          <tr><td>Org scope</td><td>Shared across company. Service account. One update, all consumers. High-value target — apply least privilege rigorously.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="d4-errors" class="subsection">
+      <h3>MCP Error Handling — isError flag</h3>
+      <table class="ref-table">
+        <thead><tr><th>Error type</th><th>isRetryable</th><th>Handling</th></tr></thead>
+        <tbody>
+          <tr><td>transient</td><td class="tag-yes">true</td><td>Timeout, service unavailable. Agent should retry after pause.</td></tr>
+          <tr><td>validation</td><td class="tag-no">false</td><td>Invalid input, wrong format. Not retryable unless agent fixes input first.</td></tr>
+          <tr><td>business</td><td class="tag-no">false</td><td>Policy violation — refund over limit, unauthorized access. Do not retry.</td></tr>
+          <tr><td>permission</td><td class="tag-no">false</td><td>Access denied. Escalate or inform user. Do not retry.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout trap">
+        <span class="callout-icon">✗</span>
+        <div class="callout-body"><strong>Exam trap</strong>A uniform 'failed' response causes the agent to retry business violations indefinitely. Always return structured errors with <code>isError: true</code> + <code>errorCategory</code> + <code>isRetryable</code>.</div>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠</span>
+        <div class="callout-body"><strong>Too many tools degrades performance</strong>Giving an agent 18 tools instead of 4–5 causes misrouting. Fix: specialized subagents each with only the tools their role requires. Treat tool access like least privilege.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       DOMAIN 5: CONTEXT & RELIABILITY
+  ═══════════════════════════════════════════════════════ -->
+  <section id="d5" class="domain d5">
+    <div class="domain-header">
+      <span class="domain-num">Domain 5</span>
+      <span class="domain-title">Context Management &amp; Reliability</span>
+      <span class="domain-pct">15% of exam</span>
+    </div>
+
+    <div id="d5-stateless" class="subsection">
+      <h3>The Stateless API</h3>
+      <div class="callout rule">
+        <span class="callout-icon">🧠</span>
+        <div class="callout-body"><strong>Foundation of everything</strong>Claude has ZERO memory between API calls. Every call is a blank slate. You send the full conversation history every time. This is not a bug — it is the design. Everything else in this exam is about building reliable systems on top of this constraint.</div>
+      </div>
+      <div class="callout trap">
+        <span class="callout-icon">✗</span>
+        <div class="callout-body"><strong>Exam trap</strong>"Claude remembered the previous conversation" — Claude is stateless. No memory between API calls unless you send the history yourself in the messages array.</div>
+      </div>
+    </div>
+
+    <div id="d5-batch" class="subsection">
+      <h3>Message Batches API</h3>
+      <table class="ref-table">
+        <thead><tr><th>Property</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Cost</td><td><strong>50% cheaper</strong> than synchronous API calls.</td></tr>
+          <tr><td>Processing window</td><td>Up to <strong>24 hours</strong>. No guaranteed latency SLA.</td></tr>
+          <tr><td><span class="mono">custom_id</span></td><td>You assign a unique ID to each request. Matches results back to source documents when they return.</td></tr>
+          <tr><td>Tool calling</td><td class="tag-no">NOT supported</td>Does NOT support multi-turn tool calling within a request. Single-turn only.</tr>
+          <tr><td>Use it for</td><td>Overnight processing, weekly reports, nightly test generation. Anything latency-tolerant.</td></tr>
+          <tr><td>Do NOT use for</td><td>Pre-merge CI checks, real-time features, anything with a tight latency SLA.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout trap">
+        <span class="callout-icon">✗</span>
+        <div class="callout-body"><strong>Exam trap</strong>Batch API works well for pre-merge CI checks? Wrong. Batch = up to 24 hours. CI needs fast results. Use synchronous API for CI.</div>
+      </div>
+    </div>
+
+    <div id="d5-temp" class="subsection">
+      <h3>Temperature Reference</h3>
+      <div class="versus">
+        <div class="card highlight-d1">
+          <div class="card-title" style="color:var(--d1)">LOW (0.0 – 0.2)</div>
+          <div class="card-body">Data extraction, JSON output, classification, anything feeding another system or database.<br><br><strong>Low temp + JSON schema = production reliability stack.</strong></div>
+        </div>
+        <div class="card highlight-d5">
+          <div class="card-title" style="color:var(--d5)">HIGH (0.7 – 1.0)</div>
+          <div class="card-body">Creative writing, brainstorming, conversational chat, human-facing content where variety is fine.</div>
+        </div>
+      </div>
+      <table class="ref-table">
+        <thead><tr><th>Range</th><th>Use for</th></tr></thead>
+        <tbody>
+          <tr><td>0.0 – 0.2</td><td>Data extraction, JSON output, classification, machine-readable pipelines</td></tr>
+          <tr><td>0.3 – 0.6</td><td>Summarization, analysis, factual Q&amp;A. Some variation is acceptable.</td></tr>
+          <tr><td>0.7 – 1.0</td><td>Creative writing, brainstorming, conversational chat</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       EXAM TRAPS
+  ═══════════════════════════════════════════════════════ -->
+  <section id="traps" class="domain" style="scroll-margin-top: calc(var(--header-height) + 16px);">
+    <div class="domain-header">
+      <span class="domain-num" style="color:var(--trap);border-color:var(--trap);background:var(--trap-bg);">Traps</span>
+      <span class="domain-title" style="color:var(--trap);">Exam Traps — Wrong Answers That Sound Right</span>
+      <span class="domain-pct">Read all of these before exam</span>
+    </div>
+    <table class="trap-table">
+      <thead>
+        <tr>
+          <th>❌ Wrong answer</th>
+          <th>✅ Correct answer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Add system prompt instruction to always do X</td><td>If X must always happen → programmatic gate in code. Prompts are probabilistic.</td></tr>
+        <tr><td>Rename the tool so it sounds more distinct</td><td>Claude routes on descriptions. Fix the description — add use-when / don't-use-when language.</td></tr>
+        <tr><td>Claude runs the tool and returns the result</td><td>Claude never executes tools. Your code does. Claude tells you what to run.</td></tr>
+        <tr><td>Increase max_tokens to handle longer tasks</td><td>max_tokens = response length. Context limits need summarization / scratchpad / subagents.</td></tr>
+        <tr><td>Use a resource when agent needs to take an action</td><td>Resources are read-only. If it changes state → tool. Always.</td></tr>
+        <tr><td>Higher temperature gives more thorough responses</td><td>Temperature controls variation, not quality. Low temp = consistent, not worse.</td></tr>
+        <tr><td>Claude remembered the previous conversation</td><td>Claude is stateless. No memory between API calls unless you send the history yourself.</td></tr>
+        <tr><td>Ask Claude to confirm before irreversible actions</td><td>Claude confirming in text is probabilistic. Irreversible = programmatic gate + human confirm.</td></tr>
+        <tr><td>An agent is always better than a workflow</td><td>Workflows are more auditable. For compliance-critical known steps, workflow is often correct.</td></tr>
+        <tr><td>Use tool_choice 'auto' for guaranteed structured output</td><td>Auto allows prose responses. Use 'any' to guarantee a tool is called.</td></tr>
+        <tr><td>Standards are in CLAUDE.md so all devs get them</td><td>Is it in project CLAUDE.md (committed)? Or ~/.claude/CLAUDE.md (personal, never shared)?</td></tr>
+        <tr><td>context: fork restricts what tools a skill uses</td><td>context: fork isolates the skill in a subagent. allowed-tools restricts the tools.</td></tr>
+        <tr><td>Use Grep to find all TypeScript test files</td><td>Grep searches file contents. Glob matches file paths. File types → Glob.</td></tr>
+        <tr><td>Self-review catches errors — same session is fine</td><td>Same session retains generation context. Independent instance = unbiased review.</td></tr>
+        <tr><td>Batch API works well for pre-merge CI checks</td><td>Batch = up to 24 hours. CI needs fast results. Use synchronous API for CI.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       QUICK REFERENCE — KNOW COLD
+  ═══════════════════════════════════════════════════════ -->
+  <section id="quickref" class="domain" style="scroll-margin-top: calc(var(--header-height) + 16px);">
+    <div class="domain-header">
+      <span class="domain-num" style="color:var(--warn);border-color:var(--warn);background:var(--warn-bg);">Quick Ref</span>
+      <span class="domain-title" style="color:var(--warn);">Know These Cold</span>
+      <span class="domain-pct">Memorize before exam</span>
+    </div>
+
+    <div class="qref-grid">
+      <div class="qref-card">
+        <div class="qref-key">stop_reason values</div>
+        <div class="qref-vals">
+          <strong>end_turn</strong> = Claude is done, full response returned<br>
+          <strong>tool_use</strong> = run the function, return result back
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">MCP primitives</div>
+        <div class="qref-vals">
+          <strong>Tools</strong> = actions (changes state)<br>
+          <strong>Resources</strong> = read-only data<br>
+          <strong>Prompts</strong> = reusable templates
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">CLAUDE.md hierarchy</div>
+        <div class="qref-vals">
+          Directory-level > Project-level > User-level<br>
+          Most specific wins.<br>
+          <strong>User-level NEVER in git.</strong>
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">Context when full</div>
+        <div class="qref-vals">
+          Long conversation → <strong>summarize</strong><br>
+          Large data → <strong>scratchpad</strong><br>
+          Task too big → <strong>subagents</strong>
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">Escalation = code gate, not prompt</div>
+        <div class="qref-vals">
+          Irreversible / threshold breach / policy gap / low confidence / explicit human request
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">tool_choice options</div>
+        <div class="qref-vals">
+          <code>auto</code> = Claude decides<br>
+          <code>any</code> = must call a tool<br>
+          <code>forced</code> = must call THIS tool
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">Reliability stack</div>
+        <div class="qref-vals">
+          Clear prompt → XML tags → few-shot examples → low temp → JSON schema
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">Batch API</div>
+        <div class="qref-vals">
+          50% cheaper · 24hr window<br>
+          <code>custom_id</code> to match results<br>
+          <strong>No</strong> multi-turn tool calling
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">Task tool</div>
+        <div class="qref-vals">
+          Must be in <code>allowedTools</code> for coordinator to spawn subagents.<br>Not inherited — pass context explicitly.
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">Lost in the middle</div>
+        <div class="qref-vals">
+          Claude misses buried content? Position bias.<br>
+          Put key findings at the <strong>START</strong>.
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">Hooks separation</div>
+        <div class="qref-vals">
+          CLAUDE.md = behavioral guidance (probabilistic)<br>
+          Hooks = enforcement (deterministic)<br>
+          Hard rules belong in hooks.
+        </div>
+      </div>
+      <div class="qref-card">
+        <div class="qref-key">Grep vs Glob</div>
+        <div class="qref-vals">
+          Grep = searches <strong>inside files</strong><br>
+          Glob = matches <strong>file paths</strong><br>
+          File types? → Glob.
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKLIST -->
+    <h3 style="margin-top:20px; margin-bottom:12px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding-bottom:6px; border-bottom:1px solid var(--border-light);">Pre-exam checklist</h3>
+    <div class="checklist" id="checklist">
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c1"><label>I know code enforcement = deterministic, prompts = probabilistic</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c2"><label>I know when to use Workflow vs Agent (compliance → workflow)</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c3"><label>I know all 6 escalation triggers and they all need programmatic gates</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c4"><label>I know context strategies: summarize / scratchpad / subagents (NOT max_tokens)</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c5"><label>I know CLAUDE.md hierarchy: user-level is personal only, never in git</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c6"><label>I know context: fork = isolation, allowed-tools = tool restriction (different things)</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c7"><label>I know -p / --print is required for CI (non-interactive mode)</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c8"><label>I know PreToolUse fires before, PostToolUse fires after</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c9"><label>I know the 5-layer reliability stack in order</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c10"><label>I know Grep = inside files, Glob = file paths</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c11"><label>I know stop_reason values: end_turn vs tool_use</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c12"><label>I know Claude never executes tools — your code does</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c13"><label>I know tool_choice: auto allows prose, 'any' guarantees tool call</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c14"><label>I know MCP: Tools = actions, Resources = read-only, Prompts = templates</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c15"><label>I know tool descriptions drive routing — fix descriptions, not names</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c16"><label>I know isRetryable: transient = true, business/permission/validation = false</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c17"><label>I know Claude is stateless — zero memory between API calls</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c18"><label>I know Batch API: 50% cheaper, 24hr window, no multi-turn tool calling</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c19"><label>I know temperature controls variation, NOT quality</label></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox" data-id="c20"><label>I've reviewed all 15 exam traps</label></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    CCA-F Reference · <strong>Good luck — if it MUST always happen, it's code.</strong>
+  </footer>
+
+</main>
+</div>
+
+<script>
+  // ── PROGRESS TRACKING ──────────────────────────────
+  const STORAGE_KEY = 'ccaf_checks';
+
+  function loadChecks() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+  }
+
+  function saveChecks(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+    const total = items.length;
+    const checked = [...items].filter(i => i.checked).length;
+    document.getElementById('prog-count').textContent = checked;
+    document.getElementById('prog-total').textContent = total;
+  }
+
+  function toggleCheck(row) {
+    const cb = row.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    row.classList.toggle('checked', cb.checked);
+    const data = loadChecks();
+    data[cb.dataset.id] = cb.checked;
+    saveChecks(data);
+    updateProgress();
+  }
+
+  function resetChecks() {
+    saveChecks({});
+    document.querySelectorAll('.checklist-item').forEach(row => {
+      const cb = row.querySelector('input[type="checkbox"]');
+      cb.checked = false;
+      row.classList.remove('checked');
+    });
+    updateProgress();
+  }
+
+  function initChecks() {
+    const data = loadChecks();
+    document.querySelectorAll('.checklist-item').forEach(row => {
+      const cb = row.querySelector('input[type="checkbox"]');
+      if (data[cb.dataset.id]) {
+        cb.checked = true;
+        row.classList.add('checked');
+      }
+    });
+    updateProgress();
+  }
+
+  // ── ACTIVE NAV ─────────────────────────────────────
+  function updateActiveNav() {
+    const sections = document.querySelectorAll('[id]');
+    const navItems = document.querySelectorAll('.nav-item[href]');
+    let current = '';
+
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 80) current = section.id;
+    });
+
+    navItems.forEach(item => {
+      const href = item.getAttribute('href').slice(1);
+      item.classList.toggle('active', href === current);
+    });
+  }
+
+  // ── MOBILE MENU ────────────────────────────────────
+  function toggleMenu() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  // Close sidebar on nav click (mobile)
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('open');
+    });
+  });
+
+  // ── SMOOTH SCROLL ──────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.getElementById(a.getAttribute('href').slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ── INIT ───────────────────────────────────────────
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  initChecks();
+  updateActiveNav();
+</script>
+</body>
+</html>
